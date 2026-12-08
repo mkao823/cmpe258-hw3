@@ -1,0 +1,5 @@
+# HW3 task 1: part2/P1_eval_bpb.yaml in fp32; the queue overrides model.name.
+name: bpb
+model: {name: "Qwen/Qwen2.5-0.5B", dtype: fp32}
+data: {format: golf_val, eval_docs: 200}
+train: {method: eval_bpb, ctx_len: 1024}

@@ -1,0 +1,7 @@
+# HW3 task 3: SFT training-set-size study. Copy of part2/P2_sft_alpaca.yaml; fp32 as in the reference run.
+# The queue overrides only data.n_train {500,2000,8000} and seed {1337,1338}.
+# Fixed 250 steps x 16 = 4000 example draws, so 8 / 2 / 0.5 passes over the data.
+name: sft
+model: {name: "HuggingFaceTB/SmolLM2-360M", lora: true, lora_r: 16, dtype: fp32}
+data: {format: alpaca, dataset: "yahma/alpaca-cleaned", n_train: 2000, n_val: 100, max_len: 384}
+train: {method: sft, steps: 250, batch_size: 4, grad_accum: 4, lr: 2e-4, warmup_steps: 20, eval_every: 50}

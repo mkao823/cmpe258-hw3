@@ -1,0 +1,8 @@
+# HW3 task 4: DPO beta sweep. Copy of part2/P3_dpo.yaml; fp32; n_val raised from 100 to at most 500
+# (separate test split, so training data are unchanged) to shrink the standard error of reward accuracy.
+# The queue overrides only train.dpo_beta {0.05,0.1,0.5} and seed {1337,1338}.
+name: dpo
+model: {name: "Qwen/Qwen2.5-0.5B-Instruct", lora: true, lora_r: 16, dtype: fp32}
+data: {format: ultrafeedback, dataset: "trl-lib/ultrafeedback_binarized", split: train, val_split: test,
+       n_train: 800, n_val: 500, max_len: 512, min_score_gap: 2.0}
+train: {method: dpo, steps: 100, batch_size: 2, grad_accum: 4, lr: 5e-5, warmup_steps: 10, dpo_beta: 0.1, eval_every: 25}

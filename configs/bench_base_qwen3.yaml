@@ -1,0 +1,20 @@
+name: bench_base
+out_dir: F:/Documents/school/cmpe258/hw3/runs
+device: cuda
+models:
+- name: Qwen3-0.6B-Base
+  hf: Qwen/Qwen3-0.6B-Base
+  dtype: float32
+task_groups:
+  math:
+    tasks:
+    - gsm8k
+    num_fewshot: 5
+    limit: 200
+    batch_size: 4
+  mmlu:
+    tasks:
+    - mmlu
+    num_fewshot: 0
+    limit: 1000
+    batch_size: 4

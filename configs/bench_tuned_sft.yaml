@@ -1,0 +1,49 @@
+name: bench_tuned
+out_dir: F:/Documents/school/cmpe258/hw3/runs
+device: cuda
+models:
+- name: sft_n500_s1337
+  hf: HuggingFaceTB/SmolLM2-360M
+  dtype: float32
+  peft: F:/Documents/school/cmpe258/hw3/runs/ft/sft_n500_s1337/adapter
+- name: sft_n2000_s1337
+  hf: HuggingFaceTB/SmolLM2-360M
+  dtype: float32
+  peft: F:/Documents/school/cmpe258/hw3/runs/ft/sft_n2000_s1337/adapter
+- name: sft_n8000_s1337
+  hf: HuggingFaceTB/SmolLM2-360M
+  dtype: float32
+  peft: F:/Documents/school/cmpe258/hw3/runs/ft/sft_n8000_s1337/adapter
+- name: sft_n500_s1338
+  hf: HuggingFaceTB/SmolLM2-360M
+  dtype: float32
+  peft: F:/Documents/school/cmpe258/hw3/runs/ft/sft_n500_s1338/adapter
+- name: sft_n2000_s1338
+  hf: HuggingFaceTB/SmolLM2-360M
+  dtype: float32
+  peft: F:/Documents/school/cmpe258/hw3/runs/ft/sft_n2000_s1338/adapter
+- name: sft_n8000_s1338
+  hf: HuggingFaceTB/SmolLM2-360M
+  dtype: float32
+  peft: F:/Documents/school/cmpe258/hw3/runs/ft/sft_n8000_s1338/adapter
+task_groups:
+  cloze:
+    tasks:
+    - arc_easy
+    - arc_challenge
+    - hellaswag
+    num_fewshot: 0
+    limit: 1000
+    batch_size: 16
+  mmlu:
+    tasks:
+    - mmlu
+    num_fewshot: 0
+    limit: 100
+    batch_size: 8
+  math:
+    tasks:
+    - gsm8k
+    num_fewshot: 5
+    limit: 200
+    batch_size: 16

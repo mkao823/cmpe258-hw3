@@ -1,0 +1,118 @@
+{
+ "Qwen/Qwen3.5-2B": {
+  "layers": 24,
+  "full": 6,
+  "linear": 18,
+  "hidden": 2048,
+  "kv_heads": 2,
+  "head_dim": 256,
+  "heads": 8,
+  "vocab": 248320,
+  "tied": true,
+  "max_pos": 262144,
+  "params": {
+   "embedding/output": 508559360,
+   "linear attention (Gated DeltaNet)": 379112256,
+   "MLP": 905969664,
+   "norms": 100352,
+   "softmax attention": 88083456
+  },
+  "total": 1881825088,
+  "kv_bytes_per_token": 12288,
+  "delta_state_bytes": 9437184,
+  "conv_state_bytes": 663552,
+  "linear_cfg": [
+   16,
+   128,
+   16,
+   128,
+   4
+  ],
+  "kv_32768": 402653184,
+  "kv_if_all_full_32768": 1610612736,
+  "kv_262144": 3221225472,
+  "kv_if_all_full_262144": 12884901888
+ },
+ "Qwen/Qwen3-1.7B": {
+  "layers": 28,
+  "full": 28,
+  "linear": 0,
+  "hidden": 2048,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "heads": 16,
+  "vocab": 151936,
+  "tied": true,
+  "max_pos": 40960,
+  "params": {
+   "embedding/output": 311164928,
+   "softmax attention": 352328704,
+   "MLP": 1056964608,
+   "norms": 116736
+  },
+  "total": 1720574976,
+  "kv_bytes_per_token": 114688,
+  "kv_32768": 3758096384,
+  "kv_if_all_full_32768": 3758096384,
+  "kv_262144": 30064771072,
+  "kv_if_all_full_262144": 30064771072
+ },
+ "Qwen/Qwen2.5-1.5B": {
+  "layers": 28,
+  "full": 28,
+  "linear": 0,
+  "hidden": 1536,
+  "kv_heads": 2,
+  "head_dim": 128,
+  "heads": 12,
+  "vocab": 151936,
+  "tied": true,
+  "max_pos": 131072,
+  "params": {
+   "embedding/output": 233373696,
+   "softmax attention": 154198016,
+   "MLP": 1156055040,
+   "norms": 87552
+  },
+  "total": 1543714304,
+  "kv_bytes_per_token": 28672,
+  "kv_32768": 939524096,
+  "kv_if_all_full_32768": 939524096,
+  "kv_262144": 7516192768,
+  "kv_if_all_full_262144": 7516192768
+ },
+ "Qwen/Qwen3.5-0.8B": {
+  "layers": 24,
+  "full": 6,
+  "linear": 18,
+  "hidden": 1024,
+  "kv_heads": 2,
+  "head_dim": 256,
+  "heads": 8,
+  "vocab": 248320,
+  "tied": true,
+  "max_pos": 262144,
+  "params": {
+   "embedding/output": 254279680,
+   "linear attention (Gated DeltaNet)": 189778752,
+   "MLP": 264241152,
+   "norms": 50176,
+   "softmax attention": 44043264
+  },
+  "total": 752393024,
+  "kv_bytes_per_token": 12288,
+  "delta_state_bytes": 9437184,
+  "conv_state_bytes": 663552,
+  "linear_cfg": [
+   16,
+   128,
+   16,
+   128,
+   4
+  ],
+  "kv_32768": 402653184,
+  "kv_if_all_full_32768": 1610612736,
+  "kv_262144": 3221225472,
+  "kv_if_all_full_262144": 12884901888
+ }
+}
